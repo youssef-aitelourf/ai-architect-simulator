@@ -3,8 +3,17 @@ Streamlit Web Interface for AI Architect Simulator
 
 Beautiful, interactive web UI for exploring AI architecture recommendations.
 """
-import streamlit as st
+import sys
+from pathlib import Path
 from typing import List
+
+import streamlit as st
+
+# Ensure project root is on sys.path when running in Streamlit Cloud
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from models import (
     UseCase,
     DataType,
